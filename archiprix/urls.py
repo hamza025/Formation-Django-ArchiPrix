@@ -5,11 +5,21 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    # On délègue tout le reste à notre application 'concours'
+    
+    # Authentification
+    path('accounts/', include('django.contrib.auth.urls')),
+    
+    # Notre Application
     path('', include('concours.urls')),
 ]
 
-# En mode DEV, on demande à Django de servir les images
+# --- CONFIGURATION DEBUG & MEDIAS ---
 if settings.DEBUG:
+    # 1. Servir les médias (Images uploadées)
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-
+    
+    # 2. Activer la Debug Toolbar
+    import debug_toolbar
+    urlpatterns += [
+        path('__debug__/', include(debug_toolbar.urls)),
+    ]

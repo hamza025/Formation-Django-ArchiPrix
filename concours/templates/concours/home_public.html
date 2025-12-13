@@ -1,0 +1,67 @@
+{% extends 'concours/base.html' %}
+
+{% block title %}Prix d'Architecture{% endblock %}
+
+{% block content %}
+<div class="row align-items-center py-5">
+    <div class="col-lg-6">
+        <h1 class="display-4 fw-bold text-dtp mb-3">Prix de la Meilleure Conception 2025</h1>
+        <p class="lead text-muted mb-4">
+            La Direction des Travaux Publics organise le grand concours national d'architecture.
+            Architectes, soumettez vos créations et participez à l'innovation urbaine.
+        </p>
+        
+        {% if not user.is_authenticated %}
+            <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                <a href="{% url 'inscription' %}" class="btn btn-primary btn-lg px-4 me-md-2">
+                    <i class="fas fa-user-plus me-2"></i>Créer un compte
+                </a>
+                <a href="{% url 'login' %}" class="btn btn-outline-secondary btn-lg px-4">
+                    <i class="fas fa-sign-in-alt me-2"></i>Connexion
+                </a>
+            </div>
+        {% else %}
+            <div class="alert alert-info border-0 shadow-sm">
+                <h4><i class="fas fa-info-circle me-2"></i>Bonjour {{ user.first_name }}</h4>
+                <p class="mb-2">Accédez à votre espace pour gérer vos candidatures ou évaluations.</p>
+                {% if user.is_staff %}
+                    <a href="{% url 'espace_expert' %}" class="btn btn-warning fw-bold">Accéder à l'Espace Jury</a>
+                {% else %}
+                    <a href="{% url 'architecte_dashboard' %}" class="btn btn-primary fw-bold">Accéder à mon Espace Architecte</a>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+    
+    <div class="col-lg-6 text-center">
+        <!-- Image illustrative (placeholder) -->
+        <div class="bg-light p-5 rounded-circle shadow-lg d-inline-block" style="width: 400px; height: 400px; display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-city text-dtp" style="font-size: 10rem; opacity: 0.8;"></i>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5 g-4 text-center">
+    <div class="col-md-4">
+        <div class="p-4 border rounded shadow-sm h-100">
+            <i class="fas fa-file-upload text-primary fs-1 mb-3"></i>
+            <h4>1. Candidature</h4>
+            <p class="text-muted">Inscrivez-vous et déposez votre dossier technique complet en ligne.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="p-4 border rounded shadow-sm h-100">
+            <i class="fas fa-gavel text-warning fs-1 mb-3"></i>
+            <h4>2. Évaluation</h4>
+            <p class="text-muted">Un jury d'experts analyse chaque projet selon des critères rigoureux.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="p-4 border rounded shadow-sm h-100">
+            <i class="fas fa-trophy text-success fs-1 mb-3"></i>
+            <h4>3. Résultats</h4>
+            <p class="text-muted">Les lauréats seront annoncés lors de la cérémonie officielle.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
