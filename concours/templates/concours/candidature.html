@@ -1,0 +1,77 @@
+{% extends 'concours/base.html' %}
+
+{% block title %}Déposer une candidature{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-lg-8">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-primary text-white p-4">
+                <h2 class="h4 mb-0"><i class="fas fa-file-upload me-2"></i>Dépôt de candidature</h2>
+                <small class="text-white-50">Remplissez le formulaire ci-dessous pour soumettre votre conception au prix de l'année.</small>
+            </div>
+            
+            <div class="card-body p-5">
+                <!-- Affichage des erreurs globales s'il y en a -->
+                {% if form.errors %}
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i> Veuillez corriger les erreurs ci-dessous.
+                    </div>
+                {% endif %}
+
+                <!-- IMPORTANT : enctype est obligatoire pour l'upload -->
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <!-- Ligne 1 : Intitulé et Secteur -->
+                    <div class="row mb-3">
+                        <div class="col-md-8">
+                            <label class="form-label fw-bold">{{ form.intitule.label }}</label>
+                            {{ form.intitule }}
+                            <div class="text-danger small">{{ form.intitule.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">{{ form.secteur.label }}</label>
+                            {{ form.secteur }}
+                        </div>
+                    </div>
+
+                    <!-- Lieu -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">{{ form.lieu_realisation.label }}</label>
+                        {{ form.lieu_realisation }}
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">{{ form.description.label }}</label>
+                        {{ form.description }}
+                        <div class="form-text">Soyez précis sur les matériaux utilisés et l'approche architecturale.</div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <!-- Fichiers -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-primary"><i class="fas fa-image me-1"></i> {{ form.image_principale.label }}</label>
+                        {{ form.image_principale }}
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-danger"><i class="fas fa-file-pdf me-1"></i> {{ form.fichier_motivation.label }}</label>
+                        {{ form.fichier_motivation }}
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="fas fa-paper-plane me-2"></i>Envoyer ma candidature
+                        </button>
+                        <a href="{% url 'home' %}" class="btn btn-outline-secondary">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

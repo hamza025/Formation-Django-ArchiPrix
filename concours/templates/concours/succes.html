@@ -1,0 +1,30 @@
+{% extends 'concours/base.html' %}
+
+{% block title %}Candidature reçue{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <div class="card shadow border-0 mx-auto" style="max-width: 600px;">
+        <div class="card-body p-5">
+            <div class="mb-4">
+                <i class="fas fa-check-circle text-success" style="font-size: 5rem;"></i>
+            </div>
+            <h2 class="card-title text-success mb-3">Candidature enregistrée !</h2>
+            
+            <!-- Affichage du message flash -->
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="lead text-muted">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+            
+            <p class="mb-4">Votre dossier a bien été transmis au jury. Vous recevrez une notification lors de la délibération.</p>
+            
+            <div class="d-flex justify-content-center gap-3">
+                <a href="{% url 'home' %}" class="btn btn-primary">Retour à l'accueil</a>
+                <a href="{% url 'liste_projets' %}" class="btn btn-outline-primary">Voir les autres projets</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
