@@ -9,7 +9,7 @@ SECRET_KEY = 'django-insecure-votre-cle-secrete-ici'
 
 # --- CONFIGURATION PRODUCTION / DEVELOPPEMENT ---
 # Mettre à False pour la simulation de production
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ['*'] # Autorise tout le monde (pour le dev/test)
 
