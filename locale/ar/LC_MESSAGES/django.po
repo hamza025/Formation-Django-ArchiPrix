@@ -1,0 +1,123 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: ArchiPrix DTP\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-12-18 10:00+0100\n"
+"PO-Revision-Date: 2025-12-18 10:05+0100\n"
+"Last-Translator: Dr. CHEHILI Hamza\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#: concours/templates/concours/base.html:7
+#: concours/templates/concours/base.html:43
+msgid "Accueil"
+msgstr "الرئيسية"
+
+#: concours/templates/concours/base.html:48
+msgid "Tous les Projets"
+msgstr "جميع المشاريع"
+
+#: concours/templates/concours/base.html:84
+msgid "PRÉSIDENT"
+msgstr "الرئيس"
+
+#: concours/templates/concours/base.html:89
+msgid "ESPACE JURY"
+msgstr "فضاء التحكيم"
+
+#: concours/templates/concours/base.html:94
+msgid "MON ESPACE"
+msgstr "فضاؤك"
+
+#: concours/templates/concours/base.html:103
+msgid "Déconnexion"
+msgstr "تسجيل الخروج"
+
+#: concours/templates/concours/base.html:108
+msgid "Se connecter"
+msgstr "دخول"
+
+#: concours/templates/concours/base.html:112
+msgid "S'inscrire"
+msgstr "تسجيل جديد"
+
+#: concours/templates/concours/base.html:132
+msgid "Plateforme développée lors de la formation Django."
+msgstr "تم تطوير هذه المنصة خلال دورة جانغو."
+
+# --- Traductions optionnelles pour les modèles (si marqués avec ugettext_lazy) ---
+
+msgid "Titre du projet"
+msgstr "عنوان المشروع"
+
+msgid "Description technique"
+msgstr "الوصف التقني"
+
+msgid "Date de publication"
+msgstr "تاريخ النشر"
+
+msgid "Date de fin du vote"
+msgstr "تاريخ نهاية التصويت"
+
+msgid "Chef de projet"
+msgstr "رئيس المشروع"
+
+msgid "Image du projet"
+msgstr "صورة المشروع"
+
+msgid "Option proposée"
+msgstr "الخيار المقترح"
+
+msgid "Nombre de votes"
+msgstr "عدد الأصوات"
+
+# --- Traductions de la page d'accueil (home_public.html) ---
+
+msgid "Prix de la Meilleure Conception 2025"
+msgstr "جائزة أفضل تصميم لعام 2025"
+
+msgid "La Direction des Travaux Publics organise le grand concours national d'architecture."
+msgstr "تنظم مديرية الأشغال العمومية المسابقة الوطنية الكبرى للهندسة المعمارية."
+
+msgid "Architectes, soumettez vos créations et participez à l'innovation urbaine."
+msgstr "أيها المهندسون المعماريون، قدموا إبداعاتكم وساهموا في الابتكار الحضري."
+
+msgid "Créer un compte"
+msgstr "إنشاء حساب"
+
+msgid "Connexion"
+msgstr "دخول"
+
+msgid "Bonjour"
+msgstr "مرحبا"
+
+msgid "Accédez à votre espace pour gérer vos candidatures ou évaluations."
+msgstr "ادخل إلى فضائك لإدارة ترشيحاتك أو تقييماتك."
+
+msgid "Accéder à l'Espace Jury"
+msgstr "الدخول إلى فضاء التحكيم"
+
+msgid "Accéder à mon Espace Architecte"
+msgstr "الدخول إلى فضاء المهندس المعماري"
+
+msgid "Candidature"
+msgstr "الترشح"
+
+msgid "Inscrivez-vous et déposez votre dossier technique complet en ligne."
+msgstr "سجل وقم بإيداع ملفك التقني الكامل عبر الإنترنت."
+
+msgid "Évaluation"
+msgstr "التقييم"
+
+msgid "Un jury d'experts analyse chaque projet selon des critères rigoureux."
+msgstr "تقوم لجنة من الخبراء بتحليل كل مشروع وفق معايير دقيقة."
+
+msgid "Résultats"
+msgstr "النتائج"
+
+msgid "Les lauréats seront annoncés lors de la cérémonie officielle."
+msgstr "سيتم الإعلان عن الفائزين خلال الحفل الرسمي."

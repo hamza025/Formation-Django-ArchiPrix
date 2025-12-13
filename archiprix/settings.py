@@ -1,5 +1,7 @@
 from pathlib import Path
 import os
+# IMPORT INDISPENSABLE POUR LA TRADUCTION
+from django.utils.translation import gettext_lazy as _
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -8,10 +10,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-votre-cle-secrete-ici'
 
 # --- CONFIGURATION PRODUCTION / DEVELOPPEMENT ---
-# Mettre à False pour la simulation de production
-DEBUG = False
-
-ALLOWED_HOSTS = ['*'] # Autorise tout le monde (pour le dev/test)
+DEBUG = True
+ALLOWED_HOSTS = ['*']
 
 # Application definition
 INSTALLED_APPS = [
@@ -31,15 +31,11 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
-    # Debug Toolbar doit être le plus haut possible (sauf si Gzip présent)
-    'debug_toolbar.middleware.DebugToolbarMiddleware',
-    
+    'debug_toolbar.middleware.DebugToolbarMiddleware', # Debug ToolBar (1er)
     'django.middleware.security.SecurityMiddleware',
-    
-    # WhiteNoise pour les fichiers statiques en prod (Jour 5)
-    'whitenoise.middleware.WhiteNoiseMiddleware',
-    
+    'whitenoise.middleware.WhiteNoiseMiddleware',      # WhiteNoise (2ème)
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',       # <--- TRADUCTION (Après Session)
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -83,17 +79,27 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
-# Internationalization
-LANGUAGE_CODE = 'fr-fr'
+# --- INTERNATIONALISATION (I18N) ---
+LANGUAGE_CODE = 'fr' # Langue par défaut
+
+# Liste des langues disponibles
+LANGUAGES = [
+    ('fr', _('Français')),
+    ('ar', _('Arabic')),
+]
+
 TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 
+# Dossier où seront stockés les fichiers de traduction (.po)
+LOCALE_PATHS = [
+    BASE_DIR / 'locale',
+]
+
 # --- FICHIERS STATIQUES (CSS, JS) ---
 STATIC_URL = 'static/'
-STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles') # Dossier collecté pour la prod
-
-# Activation de WhiteNoise (Compression et Cache)
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 # --- FICHIERS MÉDIAS (Uploads) ---
@@ -105,10 +111,8 @@ LOGIN_REDIRECT_URL = 'home'
 LOGOUT_REDIRECT_URL = 'home'
 
 # --- CONFIGURATION DEBUG TOOLBAR ---
-# IPs autorisées à voir la barre de debug (localhost)
 INTERNAL_IPS = [
     "127.0.0.1",
 ]
 
-# Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

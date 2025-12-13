@@ -1,33 +1,34 @@
 {% extends 'concours/base.html' %}
+{% load i18n %}
 
-{% block title %}Prix d'Architecture{% endblock %}
+{% block title %}{% trans "Prix d'Architecture" %}{% endblock %}
 
 {% block content %}
 <div class="row align-items-center py-5">
     <div class="col-lg-6">
-        <h1 class="display-4 fw-bold text-dtp mb-3">Prix de la Meilleure Conception 2025</h1>
+        <h1 class="display-4 fw-bold text-dtp mb-3">{% trans "Prix de la Meilleure Conception 2025" %}</h1>
         <p class="lead text-muted mb-4">
-            La Direction des Travaux Publics organise le grand concours national d'architecture.
-            Architectes, soumettez vos créations et participez à l'innovation urbaine.
+            {% trans "La Direction des Travaux Publics organise le grand concours national d'architecture." %}
+            {% trans "Architectes, soumettez vos créations et participez à l'innovation urbaine." %}
         </p>
         
         {% if not user.is_authenticated %}
             <div class="d-grid gap-2 d-md-flex justify-content-md-start">
                 <a href="{% url 'inscription' %}" class="btn btn-primary btn-lg px-4 me-md-2">
-                    <i class="fas fa-user-plus me-2"></i>Créer un compte
+                    <i class="fas fa-user-plus me-2"></i>{% trans "Créer un compte" %}
                 </a>
                 <a href="{% url 'login' %}" class="btn btn-outline-secondary btn-lg px-4">
-                    <i class="fas fa-sign-in-alt me-2"></i>Connexion
+                    <i class="fas fa-sign-in-alt me-2"></i>{% trans "Connexion" %}
                 </a>
             </div>
         {% else %}
             <div class="alert alert-info border-0 shadow-sm">
-                <h4><i class="fas fa-info-circle me-2"></i>Bonjour {{ user.first_name }}</h4>
-                <p class="mb-2">Accédez à votre espace pour gérer vos candidatures ou évaluations.</p>
+                <h4><i class="fas fa-info-circle me-2"></i>{% trans "Bonjour" %} {{ user.first_name }}</h4>
+                <p class="mb-2">{% trans "Accédez à votre espace pour gérer vos candidatures ou évaluations." %}</p>
                 {% if user.is_staff %}
-                    <a href="{% url 'espace_expert' %}" class="btn btn-warning fw-bold">Accéder à l'Espace Jury</a>
+                    <a href="{% url 'espace_expert' %}" class="btn btn-warning fw-bold">{% trans "Accéder à l'Espace Jury" %}</a>
                 {% else %}
-                    <a href="{% url 'architecte_dashboard' %}" class="btn btn-primary fw-bold">Accéder à mon Espace Architecte</a>
+                    <a href="{% url 'architecte_dashboard' %}" class="btn btn-primary fw-bold">{% trans "Accéder à mon Espace Architecte" %}</a>
                 {% endif %}
             </div>
         {% endif %}
@@ -45,22 +46,22 @@
     <div class="col-md-4">
         <div class="p-4 border rounded shadow-sm h-100">
             <i class="fas fa-file-upload text-primary fs-1 mb-3"></i>
-            <h4>1. Candidature</h4>
-            <p class="text-muted">Inscrivez-vous et déposez votre dossier technique complet en ligne.</p>
+            <h4>{% trans "1. Candidature" %}</h4>
+            <p class="text-muted">{% trans "Inscrivez-vous et déposez votre dossier technique complet en ligne." %}</p>
         </div>
     </div>
     <div class="col-md-4">
         <div class="p-4 border rounded shadow-sm h-100">
             <i class="fas fa-gavel text-warning fs-1 mb-3"></i>
-            <h4>2. Évaluation</h4>
-            <p class="text-muted">Un jury d'experts analyse chaque projet selon des critères rigoureux.</p>
+            <h4>{% trans "2. Évaluation" %}</h4>
+            <p class="text-muted">{% trans "Un jury d'experts analyse chaque projet selon des critères rigoureux." %}</p>
         </div>
     </div>
     <div class="col-md-4">
         <div class="p-4 border rounded shadow-sm h-100">
             <i class="fas fa-trophy text-success fs-1 mb-3"></i>
-            <h4>3. Résultats</h4>
-            <p class="text-muted">Les lauréats seront annoncés lors de la cérémonie officielle.</p>
+            <h4>{% trans "3. Résultats" %}</h4>
+            <p class="text-muted">{% trans "Les lauréats seront annoncés lors de la cérémonie officielle." %}</p>
         </div>
     </div>
 </div>

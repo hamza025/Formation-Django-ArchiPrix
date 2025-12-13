@@ -11,6 +11,8 @@ urlpatterns = [
     
     # Notre Application
     path('', include('concours.urls')),
+    
+    path('i18n/', include('django.conf.urls.i18n')),
 ]
 
 # --- CONFIGURATION DEBUG & MEDIAS ---
