@@ -1,0 +1,50 @@
+{% extends 'concours/base.html' %}
+
+{% block title %}Tous les projets{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h2 text-dtp border-start border-5 border-warning ps-3">
+            Toutes les conceptions
+        </h1>
+        <span class="badge bg-secondary">{{ projets.count }} Projets</span>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for projet in projets %}
+        <div class="col">
+            <div class="card h-100 shadow border-0">
+                {% if projet.image_principale %}
+                    <img src="{{ projet.image_principale.url }}" class="card-img-top" alt="{{ projet.intitule }}">
+                {% else %}
+                    <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="fas fa-image fa-3x"></i>
+                    </div>
+                {% endif %}
+                
+                <div class="card-body">
+                    <h5 class="card-title">{{ projet.intitule }}</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">
+                        <!-- On accède à l'objet Architecte puis au User lié -->
+                        Par {{ projet.architecte.user.first_name }} {{ projet.architecte.user.last_name }}
+                    </h6>
+                    <p class="card-text text-truncate">{{ projet.description }}</p>
+                </div>
+                
+                <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+                    <small class="text-muted">{{ projet.date_soumission|date:"d M Y" }}</small>
+                    <a href="{% url 'detail_projet' projet.pk %}" class="btn btn-sm btn-primary">
+                        Voir détail
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info">Aucune conception n'a été publiée.</div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
